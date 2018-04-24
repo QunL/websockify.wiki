@@ -1,7 +1,7 @@
 Web VNC function on cloud 
 liqun@outlook.com
 2018-4-13
-https://docs.google.com/document/d/e/2PACX-1vQ-LGFjY3iOXKS926WNlyNBdFcU27mrfhDHXai2EXktkaW-QS1aBAtxELuYt38f1BZ1T4bl3mFh62Op/pub 
+"Web VNC function on cloud ":https://docs.google.com/document/d/e/2PACX-1vQ-LGFjY3iOXKS926WNlyNBdFcU27mrfhDHXai2EXktkaW-QS1aBAtxELuYt38f1BZ1T4bl3mFh62Op/pub
 
 Requirement
 We are running a cloud as a service. We have a web portal and a bastion host which is the only way to access the computing node for user. We want provide Web VNC function to the computing node, then user can easily access desktop of the node by browser.
