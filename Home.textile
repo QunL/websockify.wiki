@@ -1,0 +1,32 @@
+Web VNC function on cloud 
+liqun@outlook.com
+2018-4-13
+https://docs.google.com/document/d/e/2PACX-1vQ-LGFjY3iOXKS926WNlyNBdFcU27mrfhDHXai2EXktkaW-QS1aBAtxELuYt38f1BZ1T4bl3mFh62Op/pub 
+
+Requirement
+We are running a cloud as a service. We have a web portal and a bastion host which is the only way to access the computing node for user. We want provide Web VNC function to the computing node, then user can easily access desktop of the node by browser.
+
+
+
+NoVNC project
+NoVNC project is a powerful project about web VNC. “noVNC is both a HTML VNC client JavaScript library and an application built on top of that library. noVNC runs well in any modern browser including mobile browsers (iOS and Android).”
+The process looks like:
+
+However, noVNC specific one VNC server on startup. 
+
+URL set the VNC server
+First we need learn the source code where to connect to VNC server. 
+After studying the source code, we know the upgrading operation from HTTP to websocket(VNC) is in websockify\websockify\websocketproxy.py class WebSocketProxy: new_websocket_client() 
+
+Then we need find out how to pass the VNC server address to Websockify. The reasonable solution is Web server generate the URL with VNC server address and user pass the VNC server address to Websockify proxy. In vnc.html, we find ‘path’ is passed to websockify when upgrading and our changing of the argument do not affect the function. We use path to pass the VNC server address.
+
+Encode the URL
+If user pass the VNC server address to the websockify, use can change the VNC server address to access other users’ VNC server. Though there is VNC password to protect, the default VNC server ‘s password maybe the same. For that, we hash the VNC address with URL creating time , user name, and salt. Then, websockify will check the hash. If something is wrong, websockify will shut the session.
+The URL encode algorithm looks like:
+path=base64(hash(CreatingDate:VncServerIP:Port:Username+SALT)CreatingDate:VncServerIP:Port:Username)
+Here is a example.
+n1.soc.cloud.ncl.sg:5901:ntechni3
+5b7b0304f1d7e621247ff6af518cf97ae0906be2a124890a8b017409cb7570df20180417:n1.soc.cloud.ncl.sg:5901:ntechni3
+NWI3YjAzMDRmMWQ3ZTYyMTI0N2ZmNmFmNTE4Y2Y5N2FlMDkwNmJlMmExMjQ4OTBhOGIwMTc0MDljYjc1NzBkZjIwMTgwNDE3Om4xLnNvYy5jbG91ZC5uY2wuc2c6NTkwMTpudGVjaG5pMw==
+
+
